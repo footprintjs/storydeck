@@ -1116,6 +1116,11 @@ What to expect from it:
 npm install footprint-storydeck
 ```
 
+**Sharing recordings.** StoryDeck 0.43 uses Story 0.46, FootPrintJS 15 or 14.11 and later 14.x,
+and Foottrace 3.3.1 or later 3.x. If your project still needs Foottrace 2, stay on StoryDeck 0.42
+until the packages sharing the record can upgrade together. Run
+`npm ls footprint-story footprintjs foottrace --all` and check for one copy of each before sharing records.
+
 ```jsx
 import { PostView, StoryDeckProvider } from 'footprint-storydeck';
 import 'footprint-storydeck/storydeck.css';
