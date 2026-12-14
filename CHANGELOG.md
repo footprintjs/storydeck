@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.43.0 — record and explain deck runs with FootPrintJS 15
+
+Deck now uses Story `^0.46.0`, Foottrace `^3.3.1` and FootPrintJS `^14.11.0 || ^15.0.0`.
+Projects tied to Foottrace 2 or earlier 14.x engines can stay on Deck 0.42. Upgrade the packages sharing
+a record together, refresh the lockfile and check `npm ls footprint-story footprintjs foottrace --all`
+for a single installation of each.
+
 ## 0.42.0 — a block's words read on every tone of the base look
 
 0.41.0's `name-ink` check found the base look's own words too faint: on a light page a `bad` block's name stood

@@ -31,3 +31,41 @@ jobs:
       - run: npm run build          # the compiled dist/ the package ships (prepack builds it again for npm pack)
       - run: npm run check:dist     # every door loads in plain Node; no source JSX in the package
       - run: npm run check:publint
+
+  recorded-host:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.16.0', '24.21.0']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --strict-peer-deps
+      - run: npm test -- deck/run/engine.test.js deck/run/run.test.js
+      - run: npm run build
+      - name: Read recordings in clean hosts on both supported engines
+        shell: bash
+        run: |
+          trial=$(mktemp -d "$RUNNER_TEMP/recorded-host.XXXXXX")
+          trap 'rm -rf -- "$trial"' EXIT
+          packed=$(npm pack --silent --ignore-scripts --pack-destination "$trial")
+          for engine in 14.11.0 15.0.0; do
+            mkdir "$trial/$engine"
+            cp scripts/recorded-host.mjs "$trial/$engine/"
+            (
+              cd "$trial/$engine"
+              echo '{"private":true}' > package.json
+              npm install --strict-peer-deps --ignore-scripts --no-audit --no-fund "$trial/$packed" \
+                "footprintjs@$engine" footprint-story@0.46.0 foottrace@3.3.1
+              npm ls footprint-story footprintjs foottrace --all
+              npm query '[name=footprint-story], [name=footprintjs], [name=foottrace]' > owners.json
+              node recorded-host.mjs "$engine"
+            )
+          done
