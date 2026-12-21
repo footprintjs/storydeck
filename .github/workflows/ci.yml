@@ -50,22 +50,23 @@ jobs:
       - run: npm ci --ignore-scripts --strict-peer-deps
       - run: npm test -- deck/run/engine.test.js deck/run/run.test.js
       - run: npm run build
-      - name: Read recordings in clean hosts on both supported engines
+      - name: Read recordings in clean hosts with Foottrace 3 and 4
         shell: bash
         run: |
           trial=$(mktemp -d "$RUNNER_TEMP/recorded-host.XXXXXX")
           trap 'rm -rf -- "$trial"' EXIT
           packed=$(npm pack --silent --ignore-scripts --pack-destination "$trial")
-          for engine in 14.11.0 15.0.0; do
+          for pair in '14.11.0 3.3.1' '15.0.0 3.3.1' '15.2.0 4.0.0' '15.3.0 4.2.0'; do
+            read -r engine reader <<< "$pair"
             mkdir "$trial/$engine"
             cp scripts/recorded-host.mjs "$trial/$engine/"
             (
               cd "$trial/$engine"
               echo '{"private":true}' > package.json
               npm install --strict-peer-deps --ignore-scripts --no-audit --no-fund "$trial/$packed" \
-                "footprintjs@$engine" footprint-story@0.46.0 foottrace@3.3.1
+                "footprintjs@$engine" footprint-story@0.47.0 "foottrace@$reader"
               npm ls footprint-story footprintjs foottrace --all
               npm query '[name=footprint-story], [name=footprintjs], [name=foottrace]' > owners.json
-              node recorded-host.mjs "$engine"
+              node recorded-host.mjs "$engine" "$reader"
             )
           done

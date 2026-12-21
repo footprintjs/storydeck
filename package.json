@@ -114,9 +114,9 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "footprint-story": "^0.46.0",
+    "footprint-story": "^0.47.0",
     "footprintjs": "^14.11.0 || ^15.0.0",
-    "foottrace": "^3.3.1",
+    "foottrace": "^3.3.1 || ^4.0.0",
     "markdown-it": "^14.3.3"
   },
   "devDependencies": {
