@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.44.0 — explain saved deck runs with Foottrace 4
+
+StoryDeck now uses Story 0.47 and accepts Foottrace 4 with FootPrintJS 15.2 or later 15.x.
+Projects using FootPrintJS 14.11 or later 14.x, 15.0 or 15.1 can keep Foottrace 3.3.1 or later 3.x.
+Refresh the lockfile and check `npm ls footprint-story footprintjs foottrace --all` for one copy
+of each package before sharing recordings.
+
 ## 0.43.0 — record and explain deck runs with FootPrintJS 15
 
 Deck now uses Story `^0.46.0`, Foottrace `^3.3.1` and FootPrintJS `^14.11.0 || ^15.0.0`.
