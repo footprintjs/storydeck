@@ -5,10 +5,14 @@ import {readFileSync, realpathSync} from 'node:fs';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const {packages} = read('package-lock.json');
-const versions = {'footprint-story': '0.47.0', footprintjs: process.argv[2], foottrace: process.argv[3]};
-assert.ok(['14.11.0 3.3.1', '15.0.0 3.3.1', '15.2.0 4.0.0', '15.3.0 4.2.0'].includes(
-  versions.footprintjs + ' ' + versions.foottrace
-));
+const versions = {'footprint-story': process.argv[4], footprintjs: process.argv[2], foottrace: process.argv[3]};
+assert.ok([
+  '14.11.0 3.3.1 0.47.0',
+  '15.0.0 3.3.1 0.47.0',
+  '15.2.0 4.0.0 0.47.0',
+  '15.3.0 4.2.0 0.47.0',
+  '16.0.0 4.6.2 0.50.1'
+].includes([versions.footprintjs, versions.foottrace, versions['footprint-story']].join(' ')));
 assert.deepEqual(read('owners.json').map(p => p.location).sort(), Object.keys(versions).map(name => 'node_modules/' + name));
 for (const [name, version] of Object.entries(versions)) {
   const root = 'node_modules/' + name;

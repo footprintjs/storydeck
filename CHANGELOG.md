@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.45.0 — reopen deck recordings on FootPrintJS 16
+
+StoryDeck supports FootPrintJS 16 with footprint-story 0.50.1 and Foottrace 4.
+Existing FootPrintJS 14.11 and 15 users can keep Story 0.47. When upgrading to
+16, refresh the Story dependency and check for a single copy of each library with
+`npm ls footprint-story footprintjs foottrace --all`.
+
 ## 0.44.0 — explain saved deck runs with Foottrace 4
 
 StoryDeck now uses Story 0.47 and accepts Foottrace 4 with FootPrintJS 15.2 or later 15.x.
