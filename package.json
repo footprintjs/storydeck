@@ -1,6 +1,6 @@
 {
   "name": "footprint-storydeck",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "description": "React views and a deck CLI for turning one structured story into an article, scrollytelling page, slide deck, narrated video or PowerPoint.",
   "type": "module",
   "license": "MIT",
@@ -114,8 +114,8 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "footprint-story": "^0.47.0",
-    "footprintjs": "^14.11.0 || ^15.0.0",
+    "footprint-story": "^0.56.1",
+    "footprintjs": "^14.11.0 || ^15.0.0 || ^16.0.0 || ^17.0.0",
     "foottrace": "^3.3.1 || ^4.0.0",
     "markdown-it": "^14.3.3"
   },
