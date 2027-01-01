@@ -1,6 +1,7 @@
 // @vitest-environment node
 import {afterEach, describe, it, expect} from 'vitest';
 import {existsSync, readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {readRecordFile} from 'footprintjs/sinks';
 import {buildChart, engine, logger, mermaidOf, runChart} from './engine.js';
@@ -29,7 +30,10 @@ async function small({fail = null, call = async () => 'ok'} = {}) {
 describe('engine: a chart from its wiring', () => {
   it('builds stages, a decider, a stage branch and a mounted chart, and draws them', async () => {
     const {chart} = await small();
-    expect(mermaidOf(chart).split('\n')).toEqual(['flowchart TD', 'start["start"]', 'start --> big', 'big["big?"]', 'big --> plain', 'plain["plain"]', 'big --> mounted', 'mounted["mounted chart"]', 'big --> end', 'end["end"]']);
+    // FootPrintJS 17.0.1 escapes Mermaid's reserved node id "end". The label stays the same.
+    const {version} = createRequire(import.meta.url)('footprintjs/package.json');
+    const endId = Number(version.split('.')[0]) < 17 || version === '17.0.0' ? 'end' : 'fp_end';
+    expect(mermaidOf(chart).split('\n')).toEqual(['flowchart TD', 'start["start"]', 'start --> big', 'big["big?"]', 'big --> plain', 'plain["plain"]', 'big --> mounted', 'mounted["mounted chart"]', `big --> ${endId}`, `${endId}["end"]`]);
   });
 
   it('refuses a wiring that starts with a decider, naming the fix', async () => {
